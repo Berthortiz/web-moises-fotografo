@@ -26,8 +26,8 @@ interface Props {
 }
 
 const {
-  eyebrow = "BLACK & WHITE MOMENTS",
-  title = "Exclusive Photography Experience",
+  eyebrow = "EXPERIENCIA FOTOGRÁFICA EXCLUSIVA",
+  title = "BLACK & WHITE MOMENTS",
   subtitle = "Transformamos tu evento en una experiencia fotográfica única, donde cada imagen en blanco y negro se convierte en un recuerdo inolvidable, acompañado de mensajes y dedicatorias de tus invitados.",
   tiers = [
     {
@@ -211,11 +211,15 @@ const {
   }
 
   .modal-pricing-title {
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.65rem;
     color: #fff;
-    font-size: 1.15rem;
+    font-family: Georgia, Cambria, "Times New Roman", serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-shadow: 0 2px 18px rgba(217, 221, 224, 0.22);
+    text-wrap: balance;
   }
 
   .modal-pricing-subtitle {
