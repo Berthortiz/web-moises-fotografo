@@ -1,6 +1,5 @@
 ---
 import { Icon } from "astro-icon/components";
-import ButtonPrimary from "./ButtonPrimary.astro";
 import ButtonShine from "./ButtonShine.astro";
 import ModalContacto from "./ModalContacto.astro";
 import Atmosphere from "./Atmosphere.astro";
@@ -144,23 +143,67 @@ const botonesModalContacto = [
                     historia que merece.
                 </p>
                 <div
-                    class="flex w-full flex-col items-center gap-3 sm:w-fit sm:flex-row lg:items-start"
+                    class="flex w-full flex-col items-center gap-3.5 sm:w-fit sm:flex-row lg:items-center"
                 >
-                    <ButtonPrimary
-                        title="Ver Portafolio"
-                        link="/servicios/"
-                        additionalClass="invert-colors w-full items-center justify-center border border-[#d9dde0] px-5 py-3 text-sm font-medium text-[#202427] transition-colors sm:w-fit"
-                        bg="#d9dde0"
+                    <button
+                        type="button"
+                        data-modal-open="modal-contacto-hero"
+                        aria-label="Ver video Black and White Moments"
+                        class="btn-bw-hero group relative inline-flex w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-xl py-2.5 pl-2.5 pr-5 text-sm font-semibold tracking-[-0.01em] text-[#0d0f13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d0f13] sm:w-fit"
                     >
-                        <Icon name="camera-icon" size={20} />
-                    </ButtonPrimary>
+                        <span
+                            class="btn-bw-medallion relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0d0f13] text-white shadow-inner"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                class="btn-bw-ring pointer-events-none absolute -inset-1 h-10 w-10"
+                                viewBox="0 0 40 40"
+                                fill="none"
+                            >
+                                <circle
+                                    cx="20"
+                                    cy="20"
+                                    r="18"
+                                    stroke="currentColor"
+                                    stroke-width="1"
+                                    stroke-dasharray="3 4"
+                                    class="text-[#0d0f13]/40"></circle>
+                            </svg>
+                            <svg
+                                class="btn-bw-play ml-0.5 h-3.5 w-3.5 fill-current"
+                                viewBox="0 0 16 16"
+                            >
+                                <path
+                                    d="M4.2 2.85a.75.75 0 0 1 1.13-.65l8.2 4.85a.75.75 0 0 1 0 1.3l-8.2 4.85a.75.75 0 0 1-1.13-.65v-9.7Z"
+                                ></path>
+                            </svg>
+                        </span>
+
+                        <span class="relative z-10 whitespace-nowrap">
+                            Black and White Moments
+                        </span>
+
+                        <svg
+                            class="btn-bw-arrow relative z-10 h-4 w-4 shrink-0 text-[#0d0f13]/70"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M3.5 8h9m0 0-3.25-3.25M12.5 8l-3.25 3.25"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                        </svg>
+                    </button>
 
                     <ButtonShine
-                        data-modal-open="modal-contacto-hero"
-                        href="#"
-                        class="w-full flex items-center justify-center border border-[#d9dde0]/70 px-5 py-3 text-sm font-medium text-[#e3e6e8] sm:w-fit"
-                        text="Black and White Moments"
+                        href="/servicios/"
+                        class="w-full flex items-center justify-center border border-[#d9dde0]/45 bg-white/[0.02] px-5 py-3 text-sm font-medium text-[#e3e6e8] backdrop-blur-xs hover:border-[#d9dde0]/80 sm:w-fit"
+                        text="Ver Portafolio"
                     >
+                        <Icon name="camera-icon" size={18} />
                     </ButtonShine>
                 </div>
 
@@ -371,6 +414,113 @@ const botonesModalContacto = [
 
         .hero {
             background: var(--color-bg);
+        }
+
+        /* ========= Botón principal: Black and White Moments ========= */
+        .btn-bw-hero {
+            background: linear-gradient(
+                135deg,
+                #ffffff 0%,
+                #eaedf0 52%,
+                #d2d7dd 100%
+            );
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow:
+                0 10px 28px -10px rgba(255, 255, 255, 0.32),
+                0 2px 10px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition:
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease,
+                filter 0.3s ease;
+        }
+
+        .btn-bw-hero::before {
+            content: "";
+            position: absolute;
+            inset: -20% auto -20% -35%;
+            width: 38%;
+            background: linear-gradient(
+                105deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.85) 50%,
+                transparent 100%
+            );
+            transform: skewX(-24deg) translateX(-140%);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .btn-bw-medallion {
+            transition:
+                transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease;
+        }
+
+        .btn-bw-ring {
+            opacity: 0;
+            transform: scale(0.85) rotate(0deg);
+            transition:
+                opacity 0.35s ease,
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-bw-play {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-bw-arrow {
+            transition:
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.25s ease;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-bw-hero:hover {
+                transform: translateY(-2px);
+                box-shadow:
+                    0 16px 38px -8px rgba(255, 255, 255, 0.42),
+                    0 4px 16px rgba(0, 0, 0, 0.55),
+                    inset 0 1px 0 #ffffff;
+            }
+
+            .btn-bw-hero:hover::before {
+                transform: skewX(-24deg) translateX(460%);
+            }
+
+            .btn-bw-hero:hover .btn-bw-medallion {
+                transform: scale(1.06);
+                box-shadow: 0 0 0 4px rgba(13, 15, 19, 0.12);
+            }
+
+            .btn-bw-hero:hover .btn-bw-ring {
+                opacity: 1;
+                transform: scale(1) rotate(90deg);
+            }
+
+            .btn-bw-hero:hover .btn-bw-play {
+                transform: translateX(1px) scale(1.1);
+            }
+
+            .btn-bw-hero:hover .btn-bw-arrow {
+                transform: translateX(3px);
+                color: #0d0f13;
+            }
+        }
+
+        .btn-bw-hero:active {
+            transform: translateY(0) scale(0.985);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .btn-bw-hero,
+            .btn-bw-hero::before,
+            .btn-bw-medallion,
+            .btn-bw-ring,
+            .btn-bw-play,
+            .btn-bw-arrow {
+                transition: none;
+            }
         }
     </style>
 </section>
